@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISION CAMARLEON - Agendar Cita</title>
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+.container {
+    background: #fff;
+    border-radius: 20px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    padding: 40px 30px;
+    max-width: 600px;
+    width: 100%;
+    text-align: center;
+}
+h1 { color: #333; margin-bottom: 20px; }
+p { color: #555; margin-bottom: 20px; }
+form, .confirmation { display: flex; flex-direction: column; text-align: left; }
+label { margin-bottom: 5px; font-weight: bold; color: #555; }
+input, select, button { margin-bottom: 20px; padding: 12px; border-radius: 8px; border: 1px solid #ccc; font-size: 16px; }
+button { background-color: #4facfe; color: white; border: none; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+button:hover { background-color: #00f2fe; }
+.footer { font-size: 14px; color: #777; margin-top: 15px; text-align: center; }
+.hidden { display: none; }
+.qr { margin-top: 20px; text-align: center; }
+.qr img { width: 120px; height: 120px; }
+@media (max-width: 640px) { .container { padding: 30px 20px; } }
+</style>
+</head>
+<body>
+<div class="container">
+    <h1>Agendar Cita - VISION CAMARLEON</h1>
+    <p>Cuidamos tu visión, cuidamos tu vida. Completa el formulario para agendar tu cita los días 17 y 18 de octubre.</p>
+
+    <form id="citaForm">
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre completo" required>
+
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+        <label for="telefono">Teléfono</label>
+        <input type="tel" id="telefono" name="telefono" placeholder="(XXX) XXX-XXXX" required>
+
+        <label for="fecha">Fecha de cita</label>
+        <select id="fecha" name="fecha" required>
+            <option value="">Selecciona un día</option>
+            <option value="2025-10-17">17 de Octubre 2025</option>
+            <option value="2025-10-18">18 de Octubre 2025</option>
+        </select>
+
+        <label for="hora">Hora de cita</label>
+        <input type="time" id="hora" name="hora" required>
+
+        <button type="submit">Agendar Cita</button>
+    </form>
+
+    <div class="confirmation hidden" id="confirmation">
+        <h1>Cita Confirmada</h1>
+        <p>Gracias por agendar tu cita. Aquí están los detalles:</p>
+        <p><strong>Paciente:</strong> <span id="confNombre"></span></p>
+        <p><strong>Correo:</strong> <span id="confCorreo"></span></p>
+        <p><strong>Teléfono:</strong> <span id="confTelefono"></span></p>
+        <p><strong>Fecha:</strong> <span id="confFecha"></span></p>
+        <p><strong>Hora:</strong> <span id="confHora"></span></p>
+        <p><strong>Doctor asignado:</strong> Dr. Juan Pablo Olivares de Emparan</p>
+
+        <div class="qr">
+            <p>Escanea para agendar otra cita</p>
+            <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https://tu-pagina-agendar.com" alt="QR para agendar otra cita">
+        </div>
+
+        <div class="footer">VISION CAMARLEON - Cuidamos tu visión, cuidamos tu vida</div>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById('citaForm');
+const confirmation = document.getElementById('confirmation');
+
+form.addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById('nombre').value;
+    const correo = document.getElementById('correo').value;
+    const telefono = document.getElementById('telefono').value;
+    const fecha = document.getElementById('fecha').value;
+    const hora = document.getElementById('hora').value;
+
+    document.getElementById('confNombre').textContent = nombre;
+    document.getElementById('confCorreo').textContent = correo;
+    document.getElementById('confTelefono').textContent = telefono;
+    document.getElementById('confFecha').textContent = fecha;
+    document.getElementById('confHora').textContent = hora;
+
+    form.classList.add('hidden');
+    confirmation.classList.remove('hidden');
+});
+</script>
+</body>
+</html>
